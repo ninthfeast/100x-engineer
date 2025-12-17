@@ -1,0 +1,25 @@
+# robots.txt for 100x工程师 (docs.100x.ninthfeast.com)
+# Generated for SEO optimization
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://docs.100x.ninthfeast.com/sitemap.xml
+
+# Disallow admin and search result pages if any
+Disallow: /admin/
+Disallow: /search?
+
+# Allow all bots to crawl the documentation
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# Crawl delay for polite crawling
+Crawl-delay: 1

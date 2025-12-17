@@ -1,0 +1,448 @@
+/**
+ * 100x工程师 - 现代化设计样式
+ * 简洁、高级、有设计感
+ */
+
+/* ============================================
+   主题色彩系统
+   ============================================ */
+
+:root {
+  /* 主色调 - 优雅的翠绿色，体现生机和成长 */
+  --ifm-color-primary: #10b981;
+  --ifm-color-primary-dark: #059669;
+  --ifm-color-primary-darker: #047857;
+  --ifm-color-primary-darkest: #065f46;
+  --ifm-color-primary-light: #34d399;
+  --ifm-color-primary-lighter: #6ee7b7;
+  --ifm-color-primary-lightest: #a7f3d0;
+
+  /* 字体系统 - 现代、清晰、易读 */
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', 'Fira Code', 'Menlo', 'Monaco',
+    'Courier New', monospace;
+
+  /* 字体大小 */
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.75;
+  --ifm-code-font-size: 0.9em;
+
+  /* 间距系统 */
+  --ifm-spacing-horizontal: 1.5rem;
+  --ifm-spacing-vertical: 1.5rem;
+
+  /* 圆角 */
+  --ifm-global-radius: 0.5rem;
+  --ifm-code-border-radius: 0.375rem;
+
+  /* 阴影系统 */
+  --ifm-global-shadow-lw: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --ifm-global-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --ifm-global-shadow-tl: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* 背景色 */
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #f9fafb;
+
+  /* 代码高亮背景 */
+  --docusaurus-highlighted-code-line-bg: rgba(14, 165, 233, 0.1);
+}
+
+/* 暗色模式 */
+[data-theme='dark'] {
+  --ifm-color-primary: #34d399;
+  --ifm-color-primary-dark: #10b981;
+  --ifm-color-primary-darker: #059669;
+  --ifm-color-primary-darkest: #047857;
+  --ifm-color-primary-light: #6ee7b7;
+  --ifm-color-primary-lighter: #a7f3d0;
+  --ifm-color-primary-lightest: #d1fae5;
+
+  --ifm-background-color: #0f172a;
+  --ifm-background-surface-color: #1e293b;
+
+  --docusaurus-highlighted-code-line-bg: rgba(16, 185, 129, 0.15);
+}
+
+/* ============================================
+   排版优化
+   ============================================ */
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--ifm-color-primary), var(--ifm-color-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ifm-color-emphasis-200);
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--ifm-color-primary);
+}
+
+/* 段落样式 */
+p {
+  margin-bottom: 1.25rem;
+}
+
+/* 强调文本 */
+strong {
+  font-weight: 700;
+  color: var(--ifm-color-emphasis-900);
+}
+
+/* ============================================
+   代码块优化
+   ============================================ */
+
+code {
+  background-color: var(--ifm-color-emphasis-100);
+  border-radius: var(--ifm-code-border-radius);
+  padding: 0.2em 0.4em;
+  font-size: var(--ifm-code-font-size);
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+pre {
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+pre code {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* ============================================
+   链接样式
+   ============================================ */
+
+a {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  text-decoration: none;
+  color: var(--ifm-color-primary-light);
+}
+
+/* 文档内链接 */
+.markdown a:not(.hash-link):not(.card):not(.navbar__link):not(.footer__link-item) {
+  color: var(--ifm-color-primary);
+  position: relative;
+}
+
+.markdown a:not(.hash-link):not(.card):not(.navbar__link):not(.footer__link-item)::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--ifm-color-primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.markdown a:not(.hash-link):not(.card):not(.navbar__link):not(.footer__link-item):hover::after {
+  transform: scaleX(1);
+}
+
+/* ============================================
+   侧边栏优化
+   ============================================ */
+
+.menu {
+  font-weight: 500;
+  padding: 1rem;
+}
+
+.menu__link {
+  border-radius: var(--ifm-global-radius);
+  transition: all 0.2s ease;
+}
+
+.menu__link:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.menu__link--active {
+  background-color: var(--ifm-color-primary-lightest);
+  color: var(--ifm-color-primary-darkest);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .menu__link--active {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--ifm-color-primary-lighter);
+}
+
+/* 侧边栏分类标题 */
+.menu__list-item-collapsible {
+  font-weight: 600;
+}
+
+/* ============================================
+   导航栏优化
+   ============================================ */
+
+.navbar {
+  box-shadow: var(--ifm-global-shadow-lw);
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme='dark'] .navbar {
+  background-color: rgba(15, 23, 42, 0.95);
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================
+   卡片和内容块
+   ============================================ */
+
+.card {
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-md);
+  transition: all 0.3s ease;
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.card:hover {
+  box-shadow: var(--ifm-global-shadow-tl);
+  transform: translateY(-2px);
+}
+
+/* Admonition（提示框）优化 */
+.admonition {
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-lw);
+  border-left-width: 4px;
+}
+
+/* ============================================
+   表格优化
+   ============================================ */
+
+table {
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
+thead tr {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--ifm-color-emphasis-50);
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+}
+
+/* ============================================
+   列表优化
+   ============================================ */
+
+ul, ol {
+  margin-bottom: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+li::marker {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* 复选框列表 */
+li input[type='checkbox'] {
+  margin-right: 0.5rem;
+  transform: scale(1.2);
+}
+
+/* ============================================
+   引用块
+   ============================================ */
+
+blockquote {
+  border-left: 4px solid var(--ifm-color-primary);
+  background-color: var(--ifm-color-emphasis-50);
+  border-radius: var(--ifm-global-radius);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
+/* ============================================
+   分隔线
+   ============================================ */
+
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ifm-color-primary),
+    transparent
+  );
+  margin: 2rem 0;
+}
+
+/* ============================================
+   目录（TOC）优化
+   ============================================ */
+
+.table-of-contents {
+  font-size: 0.9rem;
+}
+
+.table-of-contents__link {
+  border-radius: var(--ifm-global-radius);
+  transition: all 0.2s ease;
+  padding: 0.25rem 0.5rem;
+}
+
+.table-of-contents__link:hover {
+  background-color: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-primary);
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  background-color: var(--ifm-color-primary-lightest);
+}
+
+/* ============================================
+   页脚优化
+   ============================================ */
+
+.footer {
+  background: linear-gradient(
+    135deg,
+    var(--ifm-footer-background-color) 0%,
+    #1e293b 100%
+  );
+}
+
+.footer__title {
+  font-weight: 700;
+  color: var(--ifm-color-primary-lighter);
+}
+
+/* ============================================
+   响应式优化
+   ============================================ */
+
+@media (max-width: 996px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/* ============================================
+   动画和过渡
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.markdown > * {
+  animation: fadeIn 0.5s ease;
+}
+
+/* ============================================
+   滚动条优化
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ifm-background-surface-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ifm-color-emphasis-300);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ifm-color-emphasis-400);
+}
+
+/* ============================================
+   自定义实用类
+   ============================================ */
+
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--ifm-color-primary),
+    var(--ifm-color-primary-light)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-elevated {
+  box-shadow: var(--ifm-global-shadow-tl);
+}
